@@ -11,6 +11,18 @@ Mỗi mã có một trang gồm:
 
 > Các nhận định được tính tự động từ dữ liệu, dùng để tham khảo. Đây không phải khuyến nghị đầu tư.
 
+## Ảnh chụp
+
+Ảnh dưới đây chụp với **dữ liệu minh hoạ**. Mã DEMO và mọi con số đều là giả lập, không phải số thật của ngân hàng nào. Khi chạy bằng khoá của bạn, dashboard sẽ hiện số thật lấy từ Wealbee.
+
+**Tổng quan: kết luận nhanh, thẻ chỉ số, giá và đường trung bình**
+
+![Tổng quan dashboard (dữ liệu minh hoạ)](docs/overview.png)
+
+**Kết quả kinh doanh và chỉ số ngân hàng theo quý**
+
+![Kết quả kinh doanh (dữ liệu minh hoạ)](docs/fundamentals.png)
+
 ## Cài đặt
 
 Bạn cần Python 3.9 trở lên. Không phải cài thêm thư viện nào, vì code chỉ dùng thư viện chuẩn của Python.
