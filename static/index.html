@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngân hàng · Dashboard phân tích đầu tư</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="eyebrow">Ngân hàng</div>
+      <h1><span class="tk">MBB</span> <span id="px-head" class="px-head"></span></h1>
+      <div class="sub" id="sub">Đang tải dữ liệu…</div>
+    </div>
+    <div class="actions">
+      <label class="pick"><span>Ngân hàng</span><select id="ticker" aria-label="Chọn ngân hàng"><option>MBB</option></select></label>
+      <button id="refresh" class="btn">Tải lại từ API</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="card verdict" id="verdict-card">
+    <div class="verdict-head">
+      <div>
+        <div class="label">Kết luận nhanh</div>
+        <div class="verdict-title" id="verdict-title">—</div>
+        <p class="verdict-text" id="verdict-text"></p>
+      </div>
+    </div>
+    <ul class="insights" id="insights"></ul>
+    <p class="disclaimer">Insight được tính tự động từ dữ liệu, dùng để tham khảo, không phải khuyến nghị mua bán.</p>
+  </section>
+
+  <section class="tiles" id="tiles"></section>
+
+  <div class="filters" role="group" aria-label="Khoảng thời gian">
+    <span class="filters-label">Khoảng thời gian</span>
+    <button data-range="63">3T</button>
+    <button data-range="126">6T</button>
+    <button data-range="252" class="on">1N</button>
+    <button data-range="756">3N</button>
+    <button data-range="99999">Tất cả</button>
+  </div>
+
+  <section class="grid">
+    <article class="card wide" data-chart="price">
+      <header><h2>Giá & đường trung bình</h2><p>Giá đóng cửa, MA50, MA200 (nghìn đồng)</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+    <article class="card" data-chart="relative">
+      <header><h2><span class="tk">MBB</span> so với VN-Index</h2><p>Chỉ số hoá về 100 ở đầu kỳ</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+    <article class="card" data-chart="drawdown">
+      <header><h2>Mức sụt từ đỉnh</h2><p>% dưới đỉnh cao nhất trước đó</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+    <article class="card" data-chart="pb">
+      <header><h2>Định giá P/B lịch sử</h2><p>Vốn hoá / vốn chủ sở hữu kỳ gần nhất đã công bố; đường đứt là trung vị giai đoạn</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+    <article class="card" data-chart="foreign">
+      <header><h2>Khối ngoại mua/bán ròng</h2><p>60 phiên gần nhất, giá trị ròng mỗi phiên</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+  </section>
+
+  <h2 class="section-title">Kết quả kinh doanh</h2>
+  <section class="grid">
+    <article class="card wide" data-chart="earnings">
+      <header><h2>Thu nhập & lợi nhuận theo quý</h2><p>Tổng thu nhập hoạt động và LNST công ty mẹ (tỷ đồng). Các quý 2025 lấy từ cột cùng kỳ trong BCTC 2026.</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+    <article class="card" data-chart="growth">
+      <header><h2>Tăng trưởng so cùng kỳ</h2><p>% thay đổi so với cùng quý năm trước</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+    <article class="card" data-chart="npl">
+      <header><h2>Tỷ lệ nợ xấu (NPL)</h2><p>Nợ nhóm 3–5 / tổng dư nợ, cuối mỗi quý</p></header>
+      <div class="legend"></div><div class="chart"></div>
+    </article>
+    <article class="card wide" id="bank">
+      <header><h2>Chỉ số ngân hàng theo quý</h2><p>ROE, CIR, chi phí tín dụng tính trên số lũy kế từ đầu năm rồi năm hoá</p></header>
+      <div class="tbl"></div>
+    </article>
+  </section>
+
+  <h2 class="section-title">Cổ đông, cổ tức & tin tức</h2>
+  <section class="grid">
+    <article class="card" id="tbl-shareholders"><header><h2>Cổ đông lớn</h2></header><div class="tbl"></div></article>
+    <article class="card" id="tbl-holdings"><header><h2>Quỹ & tự doanh đang nắm</h2></header><div class="tbl"></div></article>
+    <article class="card" id="tbl-dividends"><header><h2>Lịch sử cổ tức</h2></header><div class="tbl"></div></article>
+    <article class="card" id="tbl-insider"><header><h2>Giao dịch nội bộ</h2></header><div class="tbl"></div></article>
+    <article class="card wide" id="news"><header><h2>Tin tức 30 ngày</h2></header><ul class="news"></ul></article>
+  </section>
+
+  <footer class="foot">
+    <div id="ds-status"></div>
+    <p>Nguồn: Wealbee Data API (data.wealbee.com). Số liệu BCTC hợp nhất, tiền tính bằng đồng.</p>
+  </footer>
+</div>
+<div id="tip" class="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
